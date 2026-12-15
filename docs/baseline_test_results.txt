@@ -1,0 +1,601 @@
+PS C:\Assessment 2 Project> python -m unittest -v 
+
+test_all_ones (test_bowling.TestBowlingGame.test_all_ones) 
+
+Test a game where one pin is knocked down on each roll. ... FAIL 
+
+test_gutter_game (test_bowling.TestBowlingGame.test_gutter_game) 
+
+Test a game where no pins are knocked down. ... ok 
+
+test_all_ones (test_bowling_game.TestBowlingGame.test_all_ones) 
+
+Test a game where every roll knocks down 1 pin. ... FAIL 
+
+test_all_spares (test_bowling_game.TestBowlingGame.test_all_spares) 
+
+Test a game with all spares. ... FAIL 
+
+test_empty_game_score (test_bowling_game.TestBowlingGame.test_empty_game_score) 
+
+Test score calculation for an empty game. ... ERROR 
+
+test_frame_points (test_bowling_game.TestBowlingGame.test_frame_points) 
+
+Test the _frame_points method. ... ERROR 
+
+test_game_completion_check (test_bowling_game.TestBowlingGame.test_game_completion_check) 
+
+Test the is_game_complete method. ... ERROR 
+
+test_gutter_game (test_bowling_game.TestBowlingGame.test_gutter_game) 
+
+Test a game with all gutter balls (0 pins). ... ok 
+
+test_incomplete_game_score (test_bowling_game.TestBowlingGame.test_incomplete_game_score) 
+
+Test score calculation for an incomplete game. ... ERROR 
+
+test_init (test_bowling_game.TestBowlingGame.test_init) 
+
+Test that a new game is properly initialized. ... ok 
+
+test_is_spare (test_bowling_game.TestBowlingGame.test_is_spare) 
+
+Test the _is_spare method. ... ok 
+
+test_is_strike (test_bowling_game.TestBowlingGame.test_is_strike) 
+
+Test the _is_strike method. ... ok 
+
+test_mixed_game (test_bowling_game.TestBowlingGame.test_mixed_game) 
+
+Test a mixed game with strikes, spares, and regular frames. ... FAIL 
+
+test_perfect_game (test_bowling_game.TestBowlingGame.test_perfect_game) 
+
+Test a perfect game (all strikes). ... FAIL 
+
+test_regular_game (test_bowling_game.TestBowlingGame.test_regular_game) 
+
+Test a regular game with no strikes or spares. ... FAIL 
+
+test_roll_invalid_pins (test_bowling_game.TestBowlingGame.test_roll_invalid_pins) 
+
+Test that invalid pin counts raise ValueError. ... FAIL 
+
+test_roll_valid_pins (test_bowling_game.TestBowlingGame.test_roll_valid_pins) 
+
+Test rolling valid pin counts. ... ok 
+
+test_simple_spare (test_bowling_game.TestBowlingGame.test_simple_spare) 
+
+Test a single spare followed by regular rolls. ... ok 
+
+test_simple_strike (test_bowling_game.TestBowlingGame.test_simple_strike) 
+
+Test a single strike followed by regular rolls. ... FAIL 
+
+test_spare_bonus (test_bowling_game.TestBowlingGame.test_spare_bonus) 
+
+Test the _spare_bonus method. ... ok 
+
+test_spare_followed_by_strike (test_bowling_game.TestBowlingGame.test_spare_followed_by_strike) 
+
+Test a spare followed by a strike. ... ok 
+
+test_strike_bonus (test_bowling_game.TestBowlingGame.test_strike_bonus) 
+
+Test the _strike_bonus method. ... ok 
+
+test_strikes_in_a_row (test_bowling_game.TestBowlingGame.test_strikes_in_a_row) 
+
+Test consecutive strikes. ... FAIL 
+
+test_tenth_frame_no_bonus (test_bowling_game.TestBowlingGame.test_tenth_frame_no_bonus) 
+
+Test 10th frame with no strike or spare. ... FAIL 
+
+test_tenth_frame_spare (test_bowling_game.TestBowlingGame.test_tenth_frame_spare) 
+
+Test 10th frame with a spare. ... FAIL 
+
+test_tenth_frame_strike (test_bowling_game.TestBowlingGame.test_tenth_frame_strike) 
+
+Test 10th frame with a strike. ... FAIL 
+
+test_example_game_from_spec (test_bowling_game.TestBowlingGameScenarios.test_example_game_from_spec) 
+
+Test the example game provided in the specification. ... FAIL 
+
+test_ninth_frame_spare_affects_tenth (test_bowling_game.TestBowlingGameScenarios.test_ninth_frame_spare_affects_tenth) 
+
+Test that a spare in the 9th frame properly uses 10th frame first roll. ... FAIL 
+
+test_ninth_frame_strike_affects_tenth (test_bowling_game.TestBowlingGameScenarios.test_ninth_frame_strike_affects_tenth) 
+
+Test that a strike in the 9th frame properly uses 10th frame rolls. ... FAIL 
+
+  
+
+====================================================================== 
+
+ERROR: test_empty_game_score (test_bowling_game.TestBowlingGame.test_empty_game_score) 
+
+Test score calculation for an empty game. 
+
+---------------------------------------------------------------------- 
+
+Traceback (most recent call last): 
+
+  File "C:\Assessment 2 Project\test_bowling_game.py", line 201, in test_empty_game_score 
+
+    self.assertEqual(self.game.score(), 0) 
+
+                     ~~~~~~~~~~~~~~~^^ 
+
+  File "C:\Assessment 2 Project\bowling_game.py", line 40, in score 
+
+    score += self.rolls[frame_index] 
+
+             ~~~~~~~~~~^^^^^^^^^^^^^ 
+
+IndexError: list index out of range 
+
+  
+
+====================================================================== 
+
+ERROR: test_frame_points (test_bowling_game.TestBowlingGame.test_frame_points) 
+
+Test the _frame_points method. 
+
+---------------------------------------------------------------------- 
+
+Traceback (most recent call last): 
+
+  File "C:\Assessment 2 Project\test_bowling_game.py", line 197, in test_frame_points 
+
+    self.assertEqual(self.game._frame_points(0), 7) 
+
+                     ^^^^^^^^^^^^^^^^^^^^^^^ 
+
+AttributeError: 'BowlingGame' object has no attribute '_frame_points' 
+
+  
+
+====================================================================== 
+
+ERROR: test_game_completion_check (test_bowling_game.TestBowlingGame.test_game_completion_check) 
+
+Test the is_game_complete method. 
+
+---------------------------------------------------------------------- 
+
+Traceback (most recent call last): 
+
+  File "C:\Assessment 2 Project\test_bowling_game.py", line 216, in test_game_completion_check 
+
+    self.assertFalse(self.game.is_game_complete()) 
+
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^ 
+
+AttributeError: 'BowlingGame' object has no attribute 'is_game_complete' 
+
+  
+
+====================================================================== 
+
+ERROR: test_incomplete_game_score (test_bowling_game.TestBowlingGame.test_incomplete_game_score) 
+
+Test score calculation for an incomplete game. 
+
+---------------------------------------------------------------------- 
+
+Traceback (most recent call last): 
+
+  File "C:\Assessment 2 Project\test_bowling_game.py", line 209, in test_incomplete_game_score 
+
+    result = self.game.score() 
+
+  File "C:\Assessment 2 Project\bowling_game.py", line 32, in score 
+
+    score += 10 + self._strike_bonus(frame_index) 
+
+                  ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^ 
+
+  File "C:\Assessment 2 Project\bowling_game.py", line 79, in _strike_bonus 
+
+    return self.rolls[frame_index + 1] + self.rolls[frame_index + 2] 
+
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^ 
+
+IndexError: list index out of range 
+
+  
+
+====================================================================== 
+
+FAIL: test_all_ones (test_bowling.TestBowlingGame.test_all_ones) 
+
+Test a game where one pin is knocked down on each roll. 
+
+---------------------------------------------------------------------- 
+
+Traceback (most recent call last): 
+
+  File "C:\Assessment 2 Project\test_bowling.py", line 31, in test_all_ones 
+
+    self.assertEqual(20, self.game.score()) 
+
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^ 
+
+AssertionError: 20 != 9 
+
+  
+
+====================================================================== 
+
+FAIL: test_all_ones (test_bowling_game.TestBowlingGame.test_all_ones) 
+
+Test a game where every roll knocks down 1 pin. 
+
+---------------------------------------------------------------------- 
+
+Traceback (most recent call last): 
+
+  File "C:\Assessment 2 Project\test_bowling_game.py", line 51, in test_all_ones 
+
+    self.assertEqual(self.game.score(), 20) 
+
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^ 
+
+AssertionError: 9 != 20 
+
+  
+
+====================================================================== 
+
+FAIL: test_all_spares (test_bowling_game.TestBowlingGame.test_all_spares) 
+
+Test a game with all spares. 
+
+---------------------------------------------------------------------- 
+
+Traceback (most recent call last): 
+
+  File "C:\Assessment 2 Project\test_bowling_game.py", line 77, in test_all_spares 
+
+    self.assertEqual(self.game.score(), 150) 
+
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^ 
+
+AssertionError: 135 != 150 
+
+  
+
+====================================================================== 
+
+FAIL: test_mixed_game (test_bowling_game.TestBowlingGame.test_mixed_game) 
+
+Test a mixed game with strikes, spares, and regular frames. 
+
+---------------------------------------------------------------------- 
+
+Traceback (most recent call last): 
+
+  File "C:\Assessment 2 Project\test_bowling_game.py", line 112, in test_mixed_game 
+
+    self.assertEqual(self.game.score(), 233) 
+
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^ 
+
+AssertionError: 198 != 233 
+
+  
+
+====================================================================== 
+
+FAIL: test_perfect_game (test_bowling_game.TestBowlingGame.test_perfect_game) 
+
+Test a perfect game (all strikes). 
+
+---------------------------------------------------------------------- 
+
+Traceback (most recent call last): 
+
+  File "C:\Assessment 2 Project\test_bowling_game.py", line 72, in test_perfect_game 
+
+    self.assertEqual(self.game.score(), 300) 
+
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^ 
+
+AssertionError: 270 != 300 
+
+  
+
+====================================================================== 
+
+FAIL: test_regular_game (test_bowling_game.TestBowlingGame.test_regular_game) 
+
+Test a regular game with no strikes or spares. 
+
+---------------------------------------------------------------------- 
+
+Traceback (most recent call last): 
+
+  File "C:\Assessment 2 Project\test_bowling_game.py", line 84, in test_regular_game 
+
+    self.assertEqual(self.game.score(), 72) 
+
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^ 
+
+AssertionError: 36 != 72 
+
+  
+
+====================================================================== 
+
+FAIL: test_roll_invalid_pins (test_bowling_game.TestBowlingGame.test_roll_invalid_pins) 
+
+Test that invalid pin counts raise ValueError. 
+
+---------------------------------------------------------------------- 
+
+Traceback (most recent call last): 
+
+  File "C:\Assessment 2 Project\test_bowling_game.py", line 34, in test_roll_invalid_pins 
+
+    with self.assertRaises(ValueError): 
+
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^ 
+
+AssertionError: ValueError not raised 
+
+  
+
+====================================================================== 
+
+FAIL: test_simple_strike (test_bowling_game.TestBowlingGame.test_simple_strike) 
+
+Test a single strike followed by regular rolls. 
+
+---------------------------------------------------------------------- 
+
+Traceback (most recent call last): 
+
+  File "C:\Assessment 2 Project\test_bowling_game.py", line 67, in test_simple_strike 
+
+    self.assertEqual(self.game.score(), 24)  # 17 + 7 + 0s 
+
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^ 
+
+AssertionError: 20 != 24 
+
+  
+
+====================================================================== 
+
+FAIL: test_strikes_in_a_row (test_bowling_game.TestBowlingGame.test_strikes_in_a_row) 
+
+Test consecutive strikes. 
+
+---------------------------------------------------------------------- 
+
+Traceback (most recent call last): 
+
+  File "C:\Assessment 2 Project\test_bowling_game.py", line 146, in test_strikes_in_a_row 
+
+    self.assertEqual(self.game.score(), 79)  # 30 + 25 + 17 + 7 + 0 
+
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^ 
+
+AssertionError: 77 != 79 
+
+  
+
+====================================================================== 
+
+FAIL: test_tenth_frame_no_bonus (test_bowling_game.TestBowlingGame.test_tenth_frame_no_bonus) 
+
+Test 10th frame with no strike or spare. 
+
+---------------------------------------------------------------------- 
+
+Traceback (most recent call last): 
+
+  File "C:\Assessment 2 Project\test_bowling_game.py", line 135, in test_tenth_frame_no_bonus 
+
+    self.assertEqual(self.game.score(), 7)   # 0 + 7 from 10th frame 
+
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^ 
+
+AssertionError: 0 != 7 
+
+  
+
+====================================================================== 
+
+FAIL: test_tenth_frame_spare (test_bowling_game.TestBowlingGame.test_tenth_frame_spare) 
+
+Test 10th frame with a spare. 
+
+---------------------------------------------------------------------- 
+
+Traceback (most recent call last): 
+
+  File "C:\Assessment 2 Project\test_bowling_game.py", line 128, in test_tenth_frame_spare 
+
+    self.assertEqual(self.game.score(), 17)  # 0 + 17 from 10th frame 
+
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^ 
+
+AssertionError: 0 != 17 
+
+  
+
+====================================================================== 
+
+FAIL: test_tenth_frame_strike (test_bowling_game.TestBowlingGame.test_tenth_frame_strike) 
+
+Test 10th frame with a strike. 
+
+---------------------------------------------------------------------- 
+
+Traceback (most recent call last): 
+
+  File "C:\Assessment 2 Project\test_bowling_game.py", line 120, in test_tenth_frame_strike 
+
+    self.assertEqual(self.game.score(), 18)  # 0 + 18 from 10th frame 
+
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^ 
+
+AssertionError: 0 != 18 
+
+  
+
+====================================================================== 
+
+FAIL: test_example_game_from_spec (test_bowling_game.TestBowlingGameScenarios.test_example_game_from_spec) 
+
+Test the example game provided in the specification. 
+
+---------------------------------------------------------------------- 
+
+Traceback (most recent call last): 
+
+  File "C:\Assessment 2 Project\test_bowling_game.py", line 248, in test_example_game_from_spec 
+
+    self.assertEqual(self.game.score(), 190) 
+
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^ 
+
+AssertionError: 155 != 190 
+
+  
+
+====================================================================== 
+
+FAIL: test_ninth_frame_spare_affects_tenth (test_bowling_game.TestBowlingGameScenarios.test_ninth_frame_spare_affects_tenth) 
+
+Test that a spare in the 9th frame properly uses 10th frame first roll. 
+
+---------------------------------------------------------------------- 
+
+Traceback (most recent call last): 
+
+  File "C:\Assessment 2 Project\test_bowling_game.py", line 281, in test_ninth_frame_spare_affects_tenth 
+
+    self.assertEqual(self.game.score(), 24) 
+
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^ 
+
+AssertionError: 16 != 24 
+
+  
+
+====================================================================== 
+
+FAIL: test_ninth_frame_strike_affects_tenth (test_bowling_game.TestBowlingGameScenarios.test_ninth_frame_strike_affects_tenth) 
+
+Test that a strike in the 9th frame properly uses 10th frame rolls. 
+
+---------------------------------------------------------------------- 
+
+Traceback (most recent call last): 
+
+  File "C:\Assessment 2 Project\test_bowling_game.py", line 264, in test_ninth_frame_strike_affects_tenth 
+
+    self.assertEqual(self.game.score(), 28) 
+
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^ 
+
+AssertionError: 19 != 28 
+
+  
+
+---------------------------------------------------------------------- 
+
+Ran 29 tests in 0.017s 
+
+  
+
+FAILED (failures=15, errors=4) 
+
+PS C:\Assessment 2 Project> python example_usage.py 
+
+BOWLING GAME EXAMPLES 
+
+===================== 
+
+These examples demonstrate how bowling scoring should work. 
+
+The 'Correct implementation' indicator shows if our current 
+
+implementation calculates the score correctly. 
+
+  
+
+Students should ensure their fixed implementation correctly 
+
+calculates all of these scenarios. 
+
+  
+
+Example Game: 
+
+Rolls: [10, 3, 6, 5, 5, 8, 1, 10, 10, 10, 9, 0, 7, 3, 10, 10, 8] 
+
+Expected score: 190 
+
+Actual score: 155 
+
+Correct implementation: ✗ 
+
+  
+
+Perfect Game: 
+
+Rolls: [10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10] 
+
+Expected score: 300 
+
+Actual score: 270 
+
+Correct implementation: ✗ 
+
+  
+
+All Spares Game: 
+
+Rolls: [5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5] 
+
+Expected score: 150 
+
+Actual score: 135 
+
+Correct implementation: ✗ 
+
+  
+
+Gutter Game: 
+
+Rolls: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] 
+
+Expected score: 0 
+
+Actual score: 0 
+
+Correct implementation: ✓ 
+
+  
+
+Regular Game: 
+
+Rolls: [3, 4, 2, 5, 1, 6, 4, 2, 8, 1, 7, 1, 5, 3, 2, 3, 4, 3, 2, 6] 
+
+Expected score: 72 
+
+Actual score: 36 
+
+Correct implementation: ✗ 
