@@ -3,6 +3,8 @@ Bowling Game Implementation
 A module for calculating bowling game scores.
 """
 
+MAX_PINS = 10
+FRAMES_PER_GAME = 10
 
 class BowlingGame:
     def __init__(self):
