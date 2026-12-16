@@ -27,6 +27,8 @@ class BowlingGame:
         frame_index = 0
 
         for frame in range(10):
+            if frame_index >= len(self.rolls):
+                break
             if self._is_strike(frame_index):
                 # Strike
                 score += 10 + self._strike_bonus(frame_index)
@@ -37,7 +39,7 @@ class BowlingGame:
                 frame_index += 2
             else:
                 # Open frame
-                score += self.rolls[frame_index] + self.rolls[frame_index + 1]
+                score += self._roll_at(frame_index) + self._roll_at(frame_index + 1)
                 frame_index += 2
 
         return score
@@ -76,7 +78,7 @@ class BowlingGame:
         Returns:
             The value of the next two rolls after the strike
         """
-        return self.rolls[frame_index + 1] + self.rolls[frame_index + 2]
+        return self._roll_at(frame_index + 1) + self._roll_at(frame_index + 2)
 
     def _spare_bonus(self, frame_index):
         """
@@ -88,4 +90,13 @@ class BowlingGame:
         Returns:
             The value of the roll after the spare
         """
-        return self.rolls[frame_index + 2]
+        return self._roll_at(frame_index + 2)
+    
+    def _roll_at(self, index):
+        """
+        Return the pins knocked down by the roll at index, or 0 if that roll
+        hasn't happened yet.
+        """
+        if index < len(self.rolls):
+            return self.rolls[index]
+        return 0
