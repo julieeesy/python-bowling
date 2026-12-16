@@ -104,3 +104,56 @@ class BowlingGame:
         if index < len(self.rolls):
             return self.rolls[index]
         return 0
+    
+    def _frame_points(self, frame_index):
+        """
+        Calculate the points for one frame.
+
+        Args:
+            frame_index: Index of the first roll in the frame
+
+        Returns:
+            The frame's score, including any strike or spare bonus
+        """
+        if self._is_strike(frame_index):
+            return 10 + self._strike_bonus(frame_index)
+        if self._is_spare(frame_index):
+            return 10 + self._spare_bonus(frame_index)
+        return self._roll_at(frame_index) + self._roll_at(frame_index + 1)
+
+    def _current_frame(self):
+        """
+        Work out which frame the game is up to.
+
+        Returns:
+            A tuple of (frame number, list of rolls made so far in that frame)
+        """
+        index = 0
+        frame = 1
+        while frame < 10 and index < len(self.rolls):
+            if self.rolls[index] == 10:
+                index += 1
+            elif index + 1 < len(self.rolls):
+                index += 2
+            else:
+                return frame, self.rolls[index:]
+            frame += 1
+        if frame < 10:
+            return frame, []
+        return 10, self.rolls[index:]
+
+    def is_game_complete(self):
+        """
+        Check whether the game has finished.
+
+        Returns:
+            True once all 10 frames, including any 10th-frame bonus rolls,
+            have been rolled. False otherwise.
+        """
+        frame, tenth = self._current_frame()
+        if frame < 10 or len(tenth) < 2:
+            return False
+        if tenth[0] == 10 or tenth[0] + tenth[1] == 10:
+            return len(tenth) >= 3
+        return True
+    
