@@ -1023,3 +1023,356 @@ T11: 6
 T12: IndexError
 T13: IndexError
 T14: 270
+
+=== test_my_cases.py against original code ===
+
+=== test_my_cases.py against original code ===
+============================= test session starts =============================
+platform win32 -- Python 3.14.3, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\hchsj\AppData\Local\Programs\Python\Python314\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Assessment 2 Project
+collecting ... collected 6 items
+
+test_my_cases.py::TestMyCases::test_t02_open_frames_count_both_rolls FAILED [ 16%]
+test_my_cases.py::TestMyCases::test_t05_two_strikes_in_a_row FAILED      [ 33%]
+test_my_cases.py::TestMyCases::test_t06_single_strike FAILED             [ 50%]
+test_my_cases.py::TestMyCases::test_t11_impossible_frame_rejected FAILED [ 66%]
+test_my_cases.py::TestMyCases::test_t13_unfinished_game_returns_score_so_far FAILED [ 83%]
+test_my_cases.py::TestMyCases::test_t14_roll_after_game_end_rejected FAILED [100%]
+
+================================== FAILURES ===================================
+______________ TestMyCases.test_t02_open_frames_count_both_rolls ______________
+
+self = <test_my_cases.TestMyCases testMethod=test_t02_open_frames_count_both_rolls>
+
+    def test_t02_open_frames_count_both_rolls(self):
+        """T02 (F06, F07): 4 then 5 in every frame scores 90."""
+        self.roll_all([4, 5] * 10)
+>       self.assertEqual(self.game.score(), 90)
+E       AssertionError: 36 != 90
+
+test_my_cases.py:25: AssertionError
+__________________ TestMyCases.test_t05_two_strikes_in_a_row __________________
+
+self = <test_my_cases.TestMyCases testMethod=test_t05_two_strikes_in_a_row>
+
+    def test_t05_two_strikes_in_a_row(self):
+        """T05 (F07, F09, F10): strike, strike, 4, 2 scores 46 (brief's example)."""
+        self.roll_all([10, 10, 4, 2] + [0] * 14)
+>       self.assertEqual(self.game.score(), 46)
+E       AssertionError: 44 != 46
+
+test_my_cases.py:30: AssertionError
+_____________________ TestMyCases.test_t06_single_strike ______________________
+
+self = <test_my_cases.TestMyCases testMethod=test_t06_single_strike>
+
+    def test_t06_single_strike(self):
+        """T06 (F04, F07, F09): strike then 3, 6 scores 28 (brief's example)."""
+        self.roll_all([10, 3, 6] + [0] * 16)
+>       self.assertEqual(self.game.score(), 28)
+E       AssertionError: 22 != 28
+
+test_my_cases.py:35: AssertionError
+_______________ TestMyCases.test_t11_impossible_frame_rejected ________________
+
+self = <test_my_cases.TestMyCases testMethod=test_t11_impossible_frame_rejected>
+
+    def test_t11_impossible_frame_rejected(self):
+        """T11 (F21): a 6 then a 5 in one frame is rejected."""
+        self.game.roll(6)
+>       with self.assertRaises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: ValueError not raised
+
+test_my_cases.py:40: AssertionError
+__________ TestMyCases.test_t13_unfinished_game_returns_score_so_far __________
+
+self = <test_my_cases.TestMyCases testMethod=test_t13_unfinished_game_returns_score_so_far>
+
+    def test_t13_unfinished_game_returns_score_so_far(self):
+        """T13 (F23): a game with only one roll of 5 scores 5 without crashing."""
+        self.roll_all([5])
+>       self.assertEqual(self.game.score(), 5)
+                         ^^^^^^^^^^^^^^^^^
+
+test_my_cases.py:46: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <bowling_game.BowlingGame object at 0x0000010A2652F6F0>
+
+    def score(self):
+        """Calculate the score for the current game."""
+        score = 0
+        frame_index = 0
+    
+        for frame in range(9):
+            if self._is_strike(frame_index):
+                # Strike
+                score += 10 + self._strike_bonus(frame_index)
+                frame_index += 1
+            elif self._is_spare(frame_index):
+                # Spare
+                score += 10 + self._spare_bonus(frame_index)
+                frame_index += 2
+            else:
+                # Open frame
+>               score += self.rolls[frame_index]
+                         ^^^^^^^^^^^^^^^^^^^^^^^
+E               IndexError: list index out of range
+
+bowling_game.py:40: IndexError
+______________ TestMyCases.test_t14_roll_after_game_end_rejected ______________
+
+self = <test_my_cases.TestMyCases testMethod=test_t14_roll_after_game_end_rejected>
+
+    def test_t14_roll_after_game_end_rejected(self):
+        """T14 (F26): a 13th roll after 12 strikes is rejected."""
+        self.roll_all([10] * 12)
+>       with self.assertRaises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: ValueError not raised
+
+test_my_cases.py:51: AssertionError
+=========================== short test summary info ===========================
+FAILED test_my_cases.py::TestMyCases::test_t02_open_frames_count_both_rolls
+FAILED test_my_cases.py::TestMyCases::test_t05_two_strikes_in_a_row - Asserti...
+FAILED test_my_cases.py::TestMyCases::test_t06_single_strike - AssertionError...
+FAILED test_my_cases.py::TestMyCases::test_t11_impossible_frame_rejected - As...
+FAILED test_my_cases.py::TestMyCases::test_t13_unfinished_game_returns_score_so_far
+FAILED test_my_cases.py::TestMyCases::test_t14_roll_after_game_end_rejected
+============================== 6 failed in 0.20s ==============================
+
+=== test_my_cases.py against original code ===
+============================= test session starts =============================
+platform win32 -- Python 3.14.3, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\hchsj\AppData\Local\Programs\Python\Python314\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Assessment 2 Project
+collecting ... collected 6 items
+
+test_my_cases.py::TestMyCases::test_t02_open_frames_count_both_rolls FAILED [ 16%]
+test_my_cases.py::TestMyCases::test_t05_two_strikes_in_a_row FAILED      [ 33%]
+test_my_cases.py::TestMyCases::test_t06_single_strike FAILED             [ 50%]
+test_my_cases.py::TestMyCases::test_t11_impossible_frame_rejected FAILED [ 66%]
+test_my_cases.py::TestMyCases::test_t13_unfinished_game_returns_score_so_far FAILED [ 83%]
+test_my_cases.py::TestMyCases::test_t14_roll_after_game_end_rejected FAILED [100%]
+
+================================== FAILURES ===================================
+______________ TestMyCases.test_t02_open_frames_count_both_rolls ______________
+
+self = <test_my_cases.TestMyCases testMethod=test_t02_open_frames_count_both_rolls>
+
+    def test_t02_open_frames_count_both_rolls(self):
+        """T02 (F06, F07): 4 then 5 in every frame scores 90."""
+        self.roll_all([4, 5] * 10)
+>       self.assertEqual(self.game.score(), 90)
+E       AssertionError: 36 != 90
+
+test_my_cases.py:25: AssertionError
+__________________ TestMyCases.test_t05_two_strikes_in_a_row __________________
+
+self = <test_my_cases.TestMyCases testMethod=test_t05_two_strikes_in_a_row>
+
+    def test_t05_two_strikes_in_a_row(self):
+        """T05 (F07, F09, F10): strike, strike, 4, 2 scores 46 (brief's example)."""
+        self.roll_all([10, 10, 4, 2] + [0] * 14)
+>       self.assertEqual(self.game.score(), 46)
+E       AssertionError: 44 != 46
+
+test_my_cases.py:30: AssertionError
+_____________________ TestMyCases.test_t06_single_strike ______________________
+
+self = <test_my_cases.TestMyCases testMethod=test_t06_single_strike>
+
+    def test_t06_single_strike(self):
+        """T06 (F04, F07, F09): strike then 3, 6 scores 28 (brief's example)."""
+        self.roll_all([10, 3, 6] + [0] * 16)
+>       self.assertEqual(self.game.score(), 28)
+E       AssertionError: 22 != 28
+
+test_my_cases.py:35: AssertionError
+_______________ TestMyCases.test_t11_impossible_frame_rejected ________________
+
+self = <test_my_cases.TestMyCases testMethod=test_t11_impossible_frame_rejected>
+
+    def test_t11_impossible_frame_rejected(self):
+        """T11 (F21): a 6 then a 5 in one frame is rejected."""
+        self.game.roll(6)
+>       with self.assertRaises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: ValueError not raised
+
+test_my_cases.py:40: AssertionError
+__________ TestMyCases.test_t13_unfinished_game_returns_score_so_far __________
+
+self = <test_my_cases.TestMyCases testMethod=test_t13_unfinished_game_returns_score_so_far>
+
+    def test_t13_unfinished_game_returns_score_so_far(self):
+        """T13 (F23): a game with only one roll of 5 scores 5 without crashing."""
+        self.roll_all([5])
+>       self.assertEqual(self.game.score(), 5)
+                         ^^^^^^^^^^^^^^^^^
+
+test_my_cases.py:46: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <bowling_game.BowlingGame object at 0x0000018A9A59F6F0>
+
+    def score(self):
+        """Calculate the score for the current game."""
+        score = 0
+        frame_index = 0
+    
+        for frame in range(9):
+            if self._is_strike(frame_index):
+                # Strike
+                score += 10 + self._strike_bonus(frame_index)
+                frame_index += 1
+            elif self._is_spare(frame_index):
+                # Spare
+                score += 10 + self._spare_bonus(frame_index)
+                frame_index += 2
+            else:
+                # Open frame
+>               score += self.rolls[frame_index]
+                         ^^^^^^^^^^^^^^^^^^^^^^^
+E               IndexError: list index out of range
+
+bowling_game.py:40: IndexError
+______________ TestMyCases.test_t14_roll_after_game_end_rejected ______________
+
+self = <test_my_cases.TestMyCases testMethod=test_t14_roll_after_game_end_rejected>
+
+    def test_t14_roll_after_game_end_rejected(self):
+        """T14 (F26): a 13th roll after 12 strikes is rejected."""
+        self.roll_all([10] * 12)
+>       with self.assertRaises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: ValueError not raised
+
+test_my_cases.py:51: AssertionError
+=========================== short test summary info ===========================
+FAILED test_my_cases.py::TestMyCases::test_t02_open_frames_count_both_rolls
+FAILED test_my_cases.py::TestMyCases::test_t05_two_strikes_in_a_row - Asserti...
+FAILED test_my_cases.py::TestMyCases::test_t06_single_strike - AssertionError...
+FAILED test_my_cases.py::TestMyCases::test_t11_impossible_frame_rejected - As...
+FAILED test_my_cases.py::TestMyCases::test_t13_unfinished_game_returns_score_so_far
+FAILED test_my_cases.py::TestMyCases::test_t14_roll_after_game_end_rejected
+============================== 6 failed in 0.22s ==============================
+
+=== test_my_cases.py against original code ===
+============================= test session starts =============================
+platform win32 -- Python 3.14.3, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\hchsj\AppData\Local\Programs\Python\Python314\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Assessment 2 Project
+collecting ... collected 6 items
+
+test_my_cases.py::TestMyCases::test_t02_open_frames_count_both_rolls FAILED [ 16%]
+test_my_cases.py::TestMyCases::test_t05_two_strikes_in_a_row FAILED      [ 33%]
+test_my_cases.py::TestMyCases::test_t06_single_strike FAILED             [ 50%]
+test_my_cases.py::TestMyCases::test_t11_impossible_frame_rejected FAILED [ 66%]
+test_my_cases.py::TestMyCases::test_t13_unfinished_game_returns_score_so_far FAILED [ 83%]
+test_my_cases.py::TestMyCases::test_t14_roll_after_game_end_rejected FAILED [100%]
+
+================================== FAILURES ===================================
+______________ TestMyCases.test_t02_open_frames_count_both_rolls ______________
+
+self = <test_my_cases.TestMyCases testMethod=test_t02_open_frames_count_both_rolls>
+
+    def test_t02_open_frames_count_both_rolls(self):
+        """T02 (F06, F07): 4 then 5 in every frame scores 90."""
+        self.roll_all([4, 5] * 10)
+>       self.assertEqual(self.game.score(), 90)
+E       AssertionError: 36 != 90
+
+test_my_cases.py:25: AssertionError
+__________________ TestMyCases.test_t05_two_strikes_in_a_row __________________
+
+self = <test_my_cases.TestMyCases testMethod=test_t05_two_strikes_in_a_row>
+
+    def test_t05_two_strikes_in_a_row(self):
+        """T05 (F07, F09, F10): strike, strike, 4, 2 scores 46 (brief's example)."""
+        self.roll_all([10, 10, 4, 2] + [0] * 14)
+>       self.assertEqual(self.game.score(), 46)
+E       AssertionError: 44 != 46
+
+test_my_cases.py:30: AssertionError
+_____________________ TestMyCases.test_t06_single_strike ______________________
+
+self = <test_my_cases.TestMyCases testMethod=test_t06_single_strike>
+
+    def test_t06_single_strike(self):
+        """T06 (F04, F07, F09): strike then 3, 6 scores 28 (brief's example)."""
+        self.roll_all([10, 3, 6] + [0] * 16)
+>       self.assertEqual(self.game.score(), 28)
+E       AssertionError: 22 != 28
+
+test_my_cases.py:35: AssertionError
+_______________ TestMyCases.test_t11_impossible_frame_rejected ________________
+
+self = <test_my_cases.TestMyCases testMethod=test_t11_impossible_frame_rejected>
+
+    def test_t11_impossible_frame_rejected(self):
+        """T11 (F21): a 6 then a 5 in one frame is rejected."""
+        self.game.roll(6)
+>       with self.assertRaises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: ValueError not raised
+
+test_my_cases.py:40: AssertionError
+__________ TestMyCases.test_t13_unfinished_game_returns_score_so_far __________
+
+self = <test_my_cases.TestMyCases testMethod=test_t13_unfinished_game_returns_score_so_far>
+
+    def test_t13_unfinished_game_returns_score_so_far(self):
+        """T13 (F23): a game with only one roll of 5 scores 5 without crashing."""
+        self.roll_all([5])
+>       self.assertEqual(self.game.score(), 5)
+                         ^^^^^^^^^^^^^^^^^
+
+test_my_cases.py:46: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <bowling_game.BowlingGame object at 0x0000026C891FF6F0>
+
+    def score(self):
+        """Calculate the score for the current game."""
+        score = 0
+        frame_index = 0
+    
+        for frame in range(9):
+            if self._is_strike(frame_index):
+                # Strike
+                score += 10 + self._strike_bonus(frame_index)
+                frame_index += 1
+            elif self._is_spare(frame_index):
+                # Spare
+                score += 10 + self._spare_bonus(frame_index)
+                frame_index += 2
+            else:
+                # Open frame
+>               score += self.rolls[frame_index]
+                         ^^^^^^^^^^^^^^^^^^^^^^^
+E               IndexError: list index out of range
+
+bowling_game.py:40: IndexError
+______________ TestMyCases.test_t14_roll_after_game_end_rejected ______________
+
+self = <test_my_cases.TestMyCases testMethod=test_t14_roll_after_game_end_rejected>
+
+    def test_t14_roll_after_game_end_rejected(self):
+        """T14 (F26): a 13th roll after 12 strikes is rejected."""
+        self.roll_all([10] * 12)
+>       with self.assertRaises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: ValueError not raised
+
+test_my_cases.py:51: AssertionError
+=========================== short test summary info ===========================
+FAILED test_my_cases.py::TestMyCases::test_t02_open_frames_count_both_rolls
+FAILED test_my_cases.py::TestMyCases::test_t05_two_strikes_in_a_row - Asserti...
+FAILED test_my_cases.py::TestMyCases::test_t06_single_strike - AssertionError...
+FAILED test_my_cases.py::TestMyCases::test_t11_impossible_frame_rejected - As...
+FAILED test_my_cases.py::TestMyCases::test_t13_unfinished_game_returns_score_so_far
+FAILED test_my_cases.py::TestMyCases::test_t14_roll_after_game_end_rejected
+============================== 6 failed in 0.29s ==============================
