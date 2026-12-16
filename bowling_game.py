@@ -18,6 +18,10 @@ class BowlingGame:
         Args:
             pins: Number of pins knocked down in this roll
         """
+        if isinstance(pins, bool) or not isinstance(pins, int):
+            raise ValueError("Pins must be a whole number.")
+        if pins < 0 or pins > 10:
+            raise ValueError("Pins must be between 0 and 10.")
         self.rolls.append(pins)
         self.current_roll += 1
 
