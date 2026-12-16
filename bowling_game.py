@@ -43,17 +43,10 @@ class BowlingGame:
         for frame in range(10):
             if frame_index >= len(self.rolls):
                 break
+            score += self._frame_points(frame_index)
             if self._is_strike(frame_index):
-                # Strike
-                score += 10 + self._strike_bonus(frame_index)
                 frame_index += 1
-            elif self._is_spare(frame_index):
-                # Spare
-                score += 10 + self._spare_bonus(frame_index)
-                frame_index += 2
             else:
-                # Open frame
-                score += self._roll_at(frame_index) + self._roll_at(frame_index + 1)
                 frame_index += 2
 
         return score
