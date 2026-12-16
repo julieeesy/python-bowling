@@ -24,6 +24,14 @@ class BowlingGame:
             raise ValueError("Pins must be between 0 and 10.")
         if self.is_game_complete():
             raise ValueError("The game is already complete.")
+        if self.is_game_complete():
+            raise ValueError("The game is already complete.")
+        frame, current = self._current_frame()
+        if len(current) == 1 and current[0] != 10 and current[0] + pins > 10:
+            raise ValueError("A frame can't have more than 10 pins.")
+        if frame == 10 and len(current) == 2 and current[0] == 10 \
+                and current[1] != 10 and current[1] + pins > 10:
+            raise ValueError("A frame can't have more than 10 pins.")
         self.rolls.append(pins)
         self.current_roll += 1
 
