@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module bowling_game</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title">bowling_game</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="file:c%3A%5Cassessment%202%20project%5Cbowling_game.py">c:\assessment 2 project\bowling_game.py</a></td></tr></table>
+    <p><span class="code">Bowling&nbsp;Game&nbsp;Implementation<br>
+A&nbsp;module&nbsp;for&nbsp;calculating&nbsp;bowling&nbsp;game&nbsp;scores.</span></p>
+<p>
+<table class="section">
+<tr class="decor index-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Classes</strong></td></tr>
+    
+<tr><td class="decor index-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl>
+<dt class="heading-text"><a href="builtins.html#object">builtins.object</a>
+</dt><dd>
+<dl>
+<dt class="heading-text"><a href="bowling_game.html#BowlingGame">BowlingGame</a>
+</dt></dl>
+</dd>
+</dl>
+ <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="BowlingGame">class <strong>BowlingGame</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code">Scores&nbsp;a&nbsp;single&nbsp;player's&nbsp;game&nbsp;of&nbsp;10-pin&nbsp;bowling.<br>
+&nbsp;<br>
+Record&nbsp;each&nbsp;ball&nbsp;with&nbsp;<a href="#BowlingGame-roll">roll</a>(),&nbsp;then&nbsp;call&nbsp;<a href="#BowlingGame-score">score</a>()&nbsp;for&nbsp;the&nbsp;total.<br>
+Invalid&nbsp;rolls&nbsp;(bad&nbsp;values,&nbsp;impossible&nbsp;frames,&nbsp;or&nbsp;rolls&nbsp;after&nbsp;the<br>
+game&nbsp;has&nbsp;finished)&nbsp;raise&nbsp;ValueError.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn">Methods defined here:<br>
+<dl><dt><a name="BowlingGame-__init__"><strong>__init__</strong></a>(self)</dt><dd><span class="code">Start&nbsp;a&nbsp;new,&nbsp;empty&nbsp;game.<br>
+&nbsp;<br>
+Attributes:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;rolls:&nbsp;List&nbsp;of&nbsp;pins&nbsp;knocked&nbsp;down&nbsp;by&nbsp;each&nbsp;roll,&nbsp;in&nbsp;order<br>
+&nbsp;&nbsp;&nbsp;&nbsp;current_roll:&nbsp;Number&nbsp;of&nbsp;rolls&nbsp;made&nbsp;so&nbsp;far</span></dd></dl>
+
+<dl><dt><a name="BowlingGame-is_game_complete"><strong>is_game_complete</strong></a>(self)</dt><dd><span class="code">Check&nbsp;whether&nbsp;the&nbsp;game&nbsp;has&nbsp;finished.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;True&nbsp;once&nbsp;all&nbsp;10&nbsp;frames,&nbsp;including&nbsp;any&nbsp;10th-frame&nbsp;bonus&nbsp;rolls,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;have&nbsp;been&nbsp;rolled.&nbsp;False&nbsp;otherwise.</span></dd></dl>
+
+<dl><dt><a name="BowlingGame-roll"><strong>roll</strong></a>(self, pins)</dt><dd><span class="code">Records&nbsp;a&nbsp;roll&nbsp;in&nbsp;the&nbsp;game.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;pins:&nbsp;Number&nbsp;of&nbsp;pins&nbsp;knocked&nbsp;down&nbsp;in&nbsp;this&nbsp;roll</span></dd></dl>
+
+<dl><dt><a name="BowlingGame-score"><strong>score</strong></a>(self)</dt><dd><span class="code">Calculate&nbsp;the&nbsp;total&nbsp;score&nbsp;for&nbsp;the&nbsp;game&nbsp;so&nbsp;far.<br>
+&nbsp;<br>
+Strikes&nbsp;and&nbsp;spares&nbsp;include&nbsp;their&nbsp;bonus&nbsp;rolls.&nbsp;An&nbsp;unfinished&nbsp;game<br>
+returns&nbsp;the&nbsp;score&nbsp;of&nbsp;the&nbsp;rolls&nbsp;made&nbsp;so&nbsp;far.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;The&nbsp;total&nbsp;score&nbsp;as&nbsp;an&nbsp;int&nbsp;(0&nbsp;to&nbsp;300)</span></dd></dl>
+
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+</td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor data-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Data</strong></td></tr>
+    
+<tr><td class="decor data-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><strong>FRAMES_PER_GAME</strong> = 10<br>
+<strong>MAX_PINS</strong> = 10</td></tr></table>
+</body></html>

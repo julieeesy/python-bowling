@@ -7,9 +7,22 @@ MAX_PINS = 10
 FRAMES_PER_GAME = 10
 
 class BowlingGame:
+    """
+    Scores a single player's game of 10-pin bowling.
+
+    Record each ball with roll(), then call score() for the total.
+    Invalid rolls (bad values, impossible frames, or rolls after the
+    game has finished) raise ValueError.
+    """
+
     def __init__(self):
-        # Initialize a new game with 10 frames
-        # Each frame has up to 2 rolls (except the 10th frame which can have 3)
+        """
+        Start a new, empty game.
+
+        Attributes:
+            rolls: List of pins knocked down by each roll, in order
+            current_roll: Number of rolls made so far
+        """
         self.rolls = []
         self.current_roll = 0
 
@@ -38,7 +51,15 @@ class BowlingGame:
         self.current_roll += 1
 
     def score(self):
-        """Calculate the score for the current game."""
+        """
+        Calculate the total score for the game so far.
+
+        Strikes and spares include their bonus rolls. An unfinished game
+        returns the score of the rolls made so far.
+
+        Returns:
+            The total score as an int (0 to 300)
+        """
         score = 0
         roll_index = 0
 
