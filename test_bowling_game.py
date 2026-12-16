@@ -142,7 +142,7 @@ class TestBowlingGame(unittest.TestCase):
         self.game.roll(10)  # Frame 3: 10 + 5 + 2 = 17
         self.game.roll(5)
         self.game.roll(2)
-        self._roll_many(14, 0)  # Complete remaining frames
+        self._roll_many(12, 0)  # Complete remaining frames
         self.assertEqual(self.game.score(), 79)  # 30 + 25 + 17 + 7 + 0
     
     def test_spare_followed_by_strike(self):
