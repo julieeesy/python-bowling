@@ -1,0 +1,124 @@
+FINAL TEST RESULTS - FIXED CODE (16 Dec 2026)
+
+=== pytest (all tests) ===
+============================= test session starts =============================
+platform win32 -- Python 3.14.3, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\hchsj\AppData\Local\Programs\Python\Python314\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Assessment 2 Project
+collecting ... collected 35 items
+
+test_bowling.py::TestBowlingGame::test_all_ones PASSED                   [  2%]
+test_bowling.py::TestBowlingGame::test_gutter_game PASSED                [  5%]
+test_bowling_game.py::TestBowlingGame::test_all_ones PASSED              [  8%]
+test_bowling_game.py::TestBowlingGame::test_all_spares PASSED            [ 11%]
+test_bowling_game.py::TestBowlingGame::test_empty_game_score PASSED      [ 14%]
+test_bowling_game.py::TestBowlingGame::test_frame_points PASSED          [ 17%]
+test_bowling_game.py::TestBowlingGame::test_game_completion_check PASSED [ 20%]
+test_bowling_game.py::TestBowlingGame::test_gutter_game PASSED           [ 22%]
+test_bowling_game.py::TestBowlingGame::test_incomplete_game_score PASSED [ 25%]
+test_bowling_game.py::TestBowlingGame::test_init PASSED                  [ 28%]
+test_bowling_game.py::TestBowlingGame::test_is_spare PASSED              [ 31%]
+test_bowling_game.py::TestBowlingGame::test_is_strike PASSED             [ 34%]
+test_bowling_game.py::TestBowlingGame::test_mixed_game PASSED            [ 37%]
+test_bowling_game.py::TestBowlingGame::test_perfect_game PASSED          [ 40%]
+test_bowling_game.py::TestBowlingGame::test_regular_game PASSED          [ 42%]
+test_bowling_game.py::TestBowlingGame::test_roll_invalid_pins PASSED     [ 45%]
+test_bowling_game.py::TestBowlingGame::test_roll_valid_pins PASSED       [ 48%]
+test_bowling_game.py::TestBowlingGame::test_simple_spare PASSED          [ 51%]
+test_bowling_game.py::TestBowlingGame::test_simple_strike PASSED         [ 54%]
+test_bowling_game.py::TestBowlingGame::test_spare_bonus PASSED           [ 57%]
+test_bowling_game.py::TestBowlingGame::test_spare_followed_by_strike PASSED [ 60%]
+test_bowling_game.py::TestBowlingGame::test_strike_bonus PASSED          [ 62%]
+test_bowling_game.py::TestBowlingGame::test_strikes_in_a_row PASSED      [ 65%]
+test_bowling_game.py::TestBowlingGame::test_tenth_frame_no_bonus PASSED  [ 68%]
+test_bowling_game.py::TestBowlingGame::test_tenth_frame_spare PASSED     [ 71%]
+test_bowling_game.py::TestBowlingGame::test_tenth_frame_strike PASSED    [ 74%]
+test_bowling_game.py::TestBowlingGameScenarios::test_example_game_from_spec PASSED [ 77%]
+test_bowling_game.py::TestBowlingGameScenarios::test_ninth_frame_spare_affects_tenth PASSED [ 80%]
+test_bowling_game.py::TestBowlingGameScenarios::test_ninth_frame_strike_affects_tenth PASSED [ 82%]
+test_my_cases.py::TestMyCases::test_t02_open_frames_count_both_rolls PASSED [ 85%]
+test_my_cases.py::TestMyCases::test_t05_two_strikes_in_a_row PASSED      [ 88%]
+test_my_cases.py::TestMyCases::test_t06_single_strike PASSED             [ 91%]
+test_my_cases.py::TestMyCases::test_t11_impossible_frame_rejected PASSED [ 94%]
+test_my_cases.py::TestMyCases::test_t13_unfinished_game_returns_score_so_far PASSED [ 97%]
+test_my_cases.py::TestMyCases::test_t14_roll_after_game_end_rejected PASSED [100%]
+
+============================= 35 passed in 0.11s ==============================
+
+=== coverage ===
+Name              Stmts   Miss  Cover   Missing
+-----------------------------------------------
+bowling_game.py      71      2    97%   43, 49
+-----------------------------------------------
+TOTAL                71      2    97%
+
+=== example_usage.py ===
+BOWLING GAME EXAMPLES
+=====================
+These examples demonstrate how bowling scoring should work.
+The 'Correct implementation' indicator shows if our current
+implementation calculates the score correctly.
+
+Students should ensure their fixed implementation correctly
+calculates all of these scenarios.
+
+Example Game:
+Rolls: [10, 3, 6, 5, 5, 8, 1, 10, 10, 10, 9, 0, 7, 3, 10, 10, 8]
+Expected score: 190
+Actual score: 190
+Correct implementation: G£ô
+
+Perfect Game:
+Rolls: [10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10]
+Expected score: 300
+Actual score: 300
+Correct implementation: G£ô
+
+All Spares Game:
+Rolls: [5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5]
+Expected score: 150
+Actual score: 150
+Correct implementation: G£ô
+
+Gutter Game:
+Rolls: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+Expected score: 0
+Actual score: 0
+Correct implementation: G£ô
+
+Regular Game:
+Rolls: [3, 4, 2, 5, 1, 6, 4, 2, 8, 1, 7, 1, 5, 3, 2, 3, 4, 3, 2, 6]
+Expected score: 72
+Actual score: 72
+Correct implementation: G£ô
+
+=== check_baseline.py (test plan cases) ===
+T01: 20
+T02: 90
+T03: 150
+T04: 300
+T05: 46
+T06: 28
+T07a: 18
+T07b: 17
+T07c: 7
+T08: 190
+T09: 16
+T11: ValueError
+T12: 0
+T13: 5
+T14: ValueError
+
+=== UAT ===
+UAT01 | F07 open frames | expected 90 | actual 90 | PASS
+UAT02 | F08 spare | expected 20 | actual 20 | PASS
+UAT03 | F09 strike (brief example) | expected 28 | actual 28 | PASS
+UAT04 | F10 consecutive strikes (brief example) | expected 46 | actual 46 | PASS
+UAT05 | F12, F15 strike in 10th frame | expected 18 | actual 18 | PASS
+UAT06 | F13, F15 spare in 10th frame | expected 17 | actual 17 | PASS
+UAT07 | F14 open 10th frame | expected 7 | actual 7 | PASS
+UAT08 | F11, F16 perfect game | expected 300 | actual 300 | PASS
+UAT09 | F01-F15 full example game | expected 190 | actual 190 | PASS
+UAT10 | F03 one point per pin (gutter game) | expected 0 | actual 0 | PASS
+10 of 10 UAT scenarios passed
+UAT11 | F27 multiplayer | not supported - known limitation
